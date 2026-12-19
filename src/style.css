@@ -1025,3 +1025,41 @@ body{
 @media(prefers-reduced-motion:reduce){
   .chat-panel{animation:none}
 }
+@media(prefers-reduced-motion:no-preference){
+  .scroll-reveal,.scroll-reveal-group{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .scroll-reveal.is-visible,.scroll-reveal-group.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  #about.is-visible .about-profile-card{
+    animation:scroll-card-in .65s .08s both;
+  }
+  #about.is-visible .about-feature:nth-child(1){animation:scroll-card-in .6s .16s both}
+  #about.is-visible .about-feature:nth-child(2){animation:scroll-card-in .6s .26s both}
+  #about.is-visible .about-feature:nth-child(3){animation:scroll-card-in .6s .36s both}
+  #about.is-visible .about-metrics div:nth-child(1){animation:scroll-card-in .55s .12s both}
+  #about.is-visible .about-metrics div:nth-child(2){animation:scroll-card-in .55s .22s both}
+  #about.is-visible .about-metrics div:nth-child(3){animation:scroll-card-in .55s .32s both}
+  .skills-tabs.is-visible .skills-tab{animation:scroll-card-in .5s both}
+  .skills-tabs.is-visible .skills-tab:nth-child(2){animation-delay:.1s}
+  .skills-tabs.is-visible .skills-tab:nth-child(3){animation-delay:.2s}
+  .skills-tabs.is-visible .skills-tab:nth-child(4){animation-delay:.3s}
+  .skills-showcase.is-visible .technology-card{
+    animation:scroll-card-in .5s both;
+  }
+  .skills-showcase.is-visible .technology-card:nth-child(2){animation-delay:.08s}
+  .skills-showcase.is-visible .technology-card:nth-child(3){animation-delay:.16s}
+  .skills-showcase.is-visible .technology-card:nth-child(4){animation-delay:.24s}
+  .skills-showcase.is-visible .technology-card:nth-child(5){animation-delay:.32s}
+  .projects-grid.is-visible .project-card{animation:scroll-card-in .6s both}
+  .projects-grid.is-visible .project-card:nth-child(2){animation-delay:.16s}
+  .projects-grid.is-visible .project-card:nth-child(3){animation-delay:.32s}
+}
+@keyframes scroll-card-in{
+  from{opacity:0;transform:translateY(20px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}

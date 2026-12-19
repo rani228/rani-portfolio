@@ -1,5 +1,5 @@
 import React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone,
   Code2, Database, Layers3, Menu, X, Download, ExternalLink,
@@ -109,6 +109,27 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState([
     { role: "assistant", text: "Hello! I'm Rani's portfolio assistant. How can I help you today?" },
   ]);
+  useEffect(() => {
+    const revealElements = document.querySelectorAll(".scroll-reveal, .scroll-reveal-group");
+    const revealImmediately = () => revealElements.forEach(element => element.classList.add("is-visible"));
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      revealImmediately();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -35px 0px" });
+
+    revealElements.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   const closeMenu = () => setMenuOpen(false);
   const navItems = ["Home", "About", "Skills", "Experience", "Projects", "Education"];
   const submitContactForm = event => {
@@ -203,7 +224,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section-wrap about-section" id="about">
+        <section className="section-wrap about-section scroll-reveal" id="about">
           <SectionHeading eyebrow="" title="About Me" text="Get to know the developer behind the code." />
           <div className="about-grid">
             <div className="about-profile-card">
@@ -225,11 +246,11 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section-wrap" id="skills">
+        <section className="section-wrap scroll-reveal" id="skills">
           <SectionHeading eyebrow="
           " title="Technical Skills" text="Technologies and tools I have worked with or learned." />
           <div className="skills-layout">
-            <div className="skills-tabs" role="tablist" aria-label="Technical skill categories">
+            <div className="skills-tabs scroll-reveal-group" role="tablist" aria-label="Technical skill categories">
               {skills.map(({ title, icon: Icon }) => <button
                 type="button"
                 role="tab"
@@ -241,7 +262,7 @@ export default function App() {
                 {title}
               </button>)}
             </div>
-            <div className="skills-showcase" role="tabpanel">
+            <div className="skills-showcase scroll-reveal-group" role="tabpanel">
               {skills.find(skill => skill.title === activeSkill)?.items.map(item => <article className="technology-card" key={item}>
                 <span className={`technology-logo logo-${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{skillLogo(item)}</span>
                 <h3>{item}</h3>
@@ -297,7 +318,7 @@ export default function App() {
         </section>
         <section className="section-wrap projects-section" id="projects">
           <SectionHeading eyebrow="" title="Projects" text="Explore some of my recent work  projects" />
-          <div className="projects-grid">
+          <div className="projects-grid scroll-reveal-group">
             {projects.map(project => <article className="project-card" key={project.number}>
               <div className="project-art">
                 {project.image
